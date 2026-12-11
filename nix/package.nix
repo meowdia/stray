@@ -7,12 +7,20 @@
   nodejs_24,
   typescript,
   biome,
+  fetchurl,
   importNpmLock,
 }:
 let
   manifest = lib.importJSON ../package.json;
   pname = lib.replaceStrings [ "@" "/" ] [ "" "-" ] manifest.name;
   inherit (manifest) version;
+
+  timeStretchAudio = fetchurl {
+    name = "testfile32kHz.pcm";
+    # https://webrtc.googlesource.com/src/+/6cf6bcb585b31414aac02377df2bc8fec770d0e8/resources/audio_coding/testfile32kHz.pcm.sha1
+    url = "https://storage.googleapis.com/chromium-webrtc-resources/7e391aede4d688dea3d4f07651672e961ceec466";
+    hash = "sha256-b0BhwX2QN9KEy16uyWl9L7KM4Xllj8MqwZv+yiVIn4s=";
+  };
 
   nodeModules = importNpmLock.buildNodeModules {
     package = manifest;
@@ -98,6 +106,8 @@ stdenvNoCC.mkDerivation {
     '';
 
     test = mkCheck "test" ''
+      export WEBRTC_RESOURCES="$TMPDIR/webrtc-resources"
+      install -Dm444 ${timeStretchAudio} "$WEBRTC_RESOURCES/audio_coding/testfile32kHz.pcm"
       node --test "src/**/*.spec.ts"
     '';
   };
