@@ -1,0 +1,43 @@
+{
+  "name": "@meowdia/stray",
+  "version": "0.1.0",
+  "description": "stray is an audio jitter buffer and playout engine for the web.",
+  "keywords": [
+    "neteq",
+    "jitter-buffer",
+    "webrtc",
+    "audio",
+    "time-stretching",
+    "typescript",
+    "packet-loss-concealment",
+    "webcodecs"
+  ],
+  "license": "(MIT OR Apache-2.0) AND BSD-3-Clause",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepack": "just build"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./parts": {
+      "types": "./dist/parts.d.ts",
+      "default": "./dist/parts.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSES"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2"
+  }
+}
