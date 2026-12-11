@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 Meowdia Community
+// SPDX-License-Identifier: MIT OR Apache-2.0
+{
+  "files": {
+    "includes": ["**", "!dist", "!result*", "!.devenv"]
+  },
+  "formatter": {
+    "indentStyle": "tab",
+    "lineWidth": 120
+  },
+  "json": {
+    "formatter": {
+      "indentStyle": "space",
+      "indentWidth": 2
+    }
+  },
+  "linter": {
+    "rules": {
+      "style": {
+        "useBlockStatements": "error"
+      }
+    }
+  }
+}
